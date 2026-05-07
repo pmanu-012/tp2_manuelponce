@@ -1,0 +1,21 @@
+## Visual Studio
+.vs/
+bin/
+obj/
+
+## User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build results
+*.dll
+*.exe
+
+## NuGet
+packages/
+
+## Rider / VSCode
+.idea/
+.vscode/

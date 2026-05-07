@@ -1,0 +1,58 @@
+﻿@page "/lista-personas"
+@using TP2_ManuelPonce.Models
+@inject NavigationManager NavigationManager
+@*Sirve para gestionar la navegación entre páginas y componentes, 
+permitiendo cambiar la URL, detectar cambios de ubicación y 
+navegar mediante código C# en lugar de enlaces HTML*@
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4 text-primary">Lista de Personas</h1>
+
+    <table class="table table-hover table-bordered align-middle shadow">
+        <thead class="table-primary text-center">
+            <tr>
+                @*<th>Id</th>*@
+                <th>Nombre Completo</th>
+                <th>Email</th>
+                <th>Domicilio</th>
+                <th>Fecha de Nacimiento</th>
+                <th>Imagen</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var persona in personas)
+            {
+                <tr>
+                    @*<td class="text-center fw-bold">@persona.Id</td>*@
+                    <td>@persona.NombreCompleto</td>
+                    <td><a href="mailto:@persona.Email" class="text-decoration-none">@persona.Email</a></td>
+                    <td>@persona.Domicilio</td>
+                    <td>@persona.FechaNacimiento.ToShortDateString()</td>
+                    <td class="text-center">
+                        <img src="@persona.RutaImagen" alt="imagen de @persona.NombreCompleto"
+                             class="img-thumbnail rounded-circle" style="width:60px; height:60px; object-fit:cover;" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private List<Persona> personas = new();
+    protected override async Task OnInitializedAsync()
+    {
+        personas.AddRange(
+            new Persona { Id = 1, NombreCompleto = "Manuel Ponce", FechaNacimiento = new DateTime(2006, 2, 12), Email = "manuelponce@example.com", Domicilio = "Calle Falsa 123", RutaImagen = "/images/manuel.jpg" },
+            new Persona { Id = 2, NombreCompleto = "María", FechaNacimiento = new DateTime(1998, 5, 12), Email = "maria@example.com", Domicilio = "Avenida Siempre Viva 456", RutaImagen = "/images/maria.jpg" },
+            new Persona { Id = 3, NombreCompleto = "Pedro", FechaNacimiento = new DateTime(1988, 3, 23), Email = "pedro@example.com", Domicilio = "Boulevard de los Sueños 789", RutaImagen = "/images/pedro.jpg" },
+            new Persona { Id = 4, NombreCompleto = "Ana", FechaNacimiento = new DateTime(1995, 7, 30), Email = "ana@example.com", Domicilio = "Calle del Sol 101", RutaImagen = "/images/ana.jpg" },
+            new Persona { Id = 5, NombreCompleto = "Juan", FechaNacimiento = new DateTime(1993, 1, 1), Email = "kevin@example.com", Domicilio = "Villa 31", RutaImagen = "/images/kevin.jpg" },
+            new Persona { Id = 6, NombreCompleto = "Jorge", FechaNacimiento = new DateTime(1998, 5, 12), Email = "jorge@example.com", Domicilio = "Avellaneda 347", RutaImagen = "/images/jorge.jpg" },
+            new Persona { Id = 7, NombreCompleto = "Carlos", FechaNacimiento = new DateTime(1988, 3, 23), Email = "carlos@example.com", Domicilio = "9 de julio 247", RutaImagen = "/images/carlos.jpg" },
+            new Persona { Id = 8, NombreCompleto = "Ricardo", FechaNacimiento = new DateTime(1995, 7, 30), Email = "ricardo@example.com", Domicilio = "Chile 1072", RutaImagen = "/images/ricardo.jpg" },
+            new Persona { Id = 9, NombreCompleto = "Facundo", FechaNacimiento = new DateTime(1995, 7, 30), Email = "facundo@example.com", Domicilio = "Antartida Argentina 1490", RutaImagen = "/images/facundo.jpg" },
+            new Persona { Id = 10, NombreCompleto = "Karina", FechaNacimiento = new DateTime(1995, 7, 30), Email = "karina@example.com", Domicilio = "Chubut 230", RutaImagen = "/images/karina.jpg" }
+        );
+    }
+}
